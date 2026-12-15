@@ -1,71 +1,52 @@
 # Day 36 – Domain Intelligence & WHOIS Investigation
 
-## 1. Objective
+## 1. Investigation Details
 
-To investigate a suspicious domain using WHOIS information and identify important domain registration details.
+**Target Domain:** `buxumekazumpartners.sbs`
 
-## 2. Target Domain
+**Target URL:** `http://buxumekazumpartners.sbs/`
 
-`buxumekazumpartners.sbs`
+**Objective:** To investigate the domain using WHOIS, VirusTotal, DNS queries and Splunk logs.
 
-## 3. Tools Used
+---
 
-- ICANN Lookup
-- Who.is
-- VirusTotal
+## 2. WHOIS Investigation
 
-## 4. WHOIS Investigation Results
+WHOIS information was collected to understand the domain's registration details.
 
-| Field | Observed Information |
+| Field | Finding |
 |---|---|
 | Domain | buxumekazumpartners.sbs |
 | Registrar | DYNADOT LLC |
-| Creation Date | 2026-02-16 08:45:51 UTC |
-| Expiry Date | 2027-02-16 23:59:59 UTC |
+| Creation Date | 16 February 2026 |
+| Expiry Date | 16 February 2027 |
 | Current Nameservers | fish.ns.cloudflare.com, gabe.ns.cloudflare.com |
-| Registrant Details | Visible |
+| Registrant Information | Privacy protected / obfuscated |
 
-## 5. Nameserver Comparison
+### Historical WHOIS Comparison
 
-During the investigation, different nameservers were observed across sources.
+An earlier VirusTotal WHOIS record showed:
 
-**Previously observed VirusTotal nameservers:**
-- ns1.dyna-ns.net
-- ns2.dyna-ns.net
+- `ns1.dyna-ns.net`
+- `ns2.dyna-ns.net`
 
-**Current WHOIS nameservers:**
-- fish.ns.cloudflare.com
-- gabe.ns.cloudflare.com
+Later historical records showed Cloudflare nameservers.
 
-### Observation
+The available records contain different nameserver information. However, an exact nameserver transition date could not be established.
 
-The two sources show different nameservers. This may indicate a nameserver change or differences in data collection timestamps.
+**Observation:** Historical WHOIS records should be compared using their timestamps. A difference between records does not automatically indicate malicious activity.
 
-Both sources should be checked for their last-updated or collection dates before drawing a conclusion.
+---
 
-## 6. SOC Analysis
+## 3. VirusTotal Investigation
 
-1. The domain was registered on 16 February 2026.
-2. The domain uses Cloudflare nameservers in the current WHOIS result.
-3. Earlier VirusTotal information showed Dynadot nameservers.
-4. The difference requires further verification using timestamps.
-5. A newly registered domain is not automatically malicious.
-6. WHOIS information alone cannot confirm malicious activity.
+The domain was checked using VirusTotal.
 
-## 7. Final Assessment
+### Findings
 
-**Status: Suspicious – Further Investigation Required**
+- Malicious detections: 9/92
+- Additional suspicious detections: 2
+- Domain tags included DGA, Malware Sites, spyware and malware.
+- Latest analysis was approximately six days before the investigation.
 
-The domain has some observations that require additional investigation. However, the available WHOIS information does not independently confirm that the domain is malicious.
-
-## 8. Recommended Next Steps
-
-- Compare timestamps from both sources.
-- Verify current DNS records.
-- Review VirusTotal domain intelligence.
-- Correlate findings with available security logs.
-- Document any confirmed changes.
-
-## 9. Conclusion
-
-WHOIS investigation helps SOC Analysts understand domain registration details and identify changes in domain infrastructure. Multiple sources and timestamps should be compared before making a security decision.
+**Observation:** Multiple security vendors flagged the domain. This indicates a suspicious reputation
