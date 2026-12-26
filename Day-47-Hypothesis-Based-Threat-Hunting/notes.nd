@@ -1,0 +1,143 @@
+# Day 47 – Hypothesis-Based Threat Hunting
+
+## 1. What is Hypothesis-Based Threat Hunting?
+
+Hypothesis-Based Threat Hunting is a proactive cybersecurity technique in which a SOC Analyst creates an assumption about possible suspicious activity and investigates system logs to find supporting or contradicting evidence.
+
+Instead of waiting for security alerts, an analyst actively searches for unusual activities.
+
+Example hypothesis:
+
+"Microsoft Word may be launching PowerShell unexpectedly."
+
+This activity can sometimes indicate a malicious document attempting to execute commands.
+
+## 2. Steps in Hypothesis-Based Threat Hunting
+
+### Step 1: Create a Hypothesis
+Create an assumption about possible suspicious activity.
+
+Example:
+Microsoft Word may be launching PowerShell.
+
+### Step 2: Define Expected Evidence
+Identify what evidence should be present if the hypothesis is true.
+
+Expected evidence:
+- Parent process: WINWORD.EXE
+- Child process: powershell.exe
+- Process command line
+- Username
+- Timestamp
+- Possible network or file activity
+
+### Step 3: Collect Logs
+Collect relevant logs from SIEM tools such as Splunk.
+
+Sysmon is useful because it records process creation, network connections and file creation activities.
+
+### Step 4: Analyze Evidence
+Investigate process relationships, command lines, users, timestamps and other related events.
+
+### Step 5: Make a Conclusion
+The hypothesis can be:
+
+- Supported: Evidence supports the hypothesis.
+- Not Supported: Expected evidence was not found in the searched data.
+- Inconclusive: Available evidence is insufficient.
+
+A supported hypothesis does not automatically confirm an attack.
+
+## 3. Important Sysmon Event IDs
+
+### Event ID 1 – Process Creation
+Records when a process starts.
+
+Important fields:
+- Image: Executable that started.
+- ParentImage: Process that started it.
+- CommandLine: Command used to launch the process.
+- User: Account running the process.
+- ProcessGuid: Unique process identifier.
+- Hashes: File hashes such as SHA256.
+
+### Event ID 3 – Network Connection
+Records network connections initiated by processes.
+
+Useful for investigating suspicious outbound connections.
+
+### Event ID 11 – File Creation
+Records file creation activities.
+
+Useful for investigating suspicious files created by processes.
+
+### Event ID 22 – DNS Query
+Records DNS queries made by processes.
+
+Useful for investigating suspicious domain lookups.
+
+## 4. Important Process Investigation Concepts
+
+**Parent Process:** The process that launches another process.
+
+**Child Process:** The process launched by another process.
+
+**Command Line:** The complete command used to start a process.
+
+**ProcessGuid:** A unique identifier used to correlate process-related events.
+
+**SHA256:** A cryptographic hash used to identify a file.
+
+**Digital Signature:** Helps verify the publisher and integrity of a signed executable.
+
+## 5. Why ExecutionPolicy Bypass Needs Investigation
+
+PowerShell supports execution policies that control script execution.
+
+Attackers may use:
+
+`-ExecutionPolicy Bypass`
+
+This option can bypass the current PowerShell execution policy for that process.
+
+However, its presence alone does not prove malicious activity. Legitimate software may also use it.
+
+An analyst should investigate:
+- Parent process
+- Executable location
+- Command line
+- Digital signature
+- File hash
+- Related activities
+
+## 6. False Positives in Threat Hunting
+
+Not every unusual process relationship is malicious.
+
+Examples:
+- VS Code launching PowerShell.
+- Splunk launching helper processes.
+- Windows system components running PowerShell.
+- Audio driver services configuring event logs.
+
+Analysts must investigate the complete context before making a conclusion.
+
+## 7. Important SOC Analyst Rule
+
+Never declare an activity malicious based on only one indicator.
+
+Correlate multiple pieces of evidence and clearly document what was observed.
+
+## 8. Day 47 Learning Outcome
+
+After completing this practical, I learned:
+
+- How to create a threat-hunting hypothesis.
+- How to search Sysmon Event ID 1 in Splunk.
+- How to investigate parent-child process relationships.
+- How to identify PowerShell execution.
+- How to investigate ExecutionPolicy Bypass.
+- How to verify executable signatures.
+- How to compare SHA256 hashes.
+- How to distinguish suspicious indicators from confirmed malicious activity.
+- How to document an evidence-based conclusion.
